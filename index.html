@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Rishika ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Montserrat:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffeef2;
+            --deep-pink: #d63384;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--soft-pink);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px 40px;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(214, 51, 132, 0.2);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; color: var(--deep-pink); font-size: 3.2rem; margin-bottom: 10px; font-weight: 800; }
+        .romantic-text { color: var(--text-dark); font-size: 1.15rem; line-height: 1.7; margin-bottom: 25px; font-weight: 500; }
+
+        .reality-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #636e72;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .valentine-ask {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--deep-pink);
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 35px;
+            min-height: 110px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes attentionShake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-1deg); }
+            75% { transform: translateX(5px) rotate(1deg); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes softZoom {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        .shaking { animation: attentionShake 0.2s ease infinite; }
+        .zooming { animation: softZoom 1.2s ease-in-out infinite; }
+
+        #yesBtn { 
+            background-color: var(--primary-pink); 
+            color: white; 
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            white-space: pre-line;
+            line-height: 1.4;
+            min-width: 250px;
+        }
+
+        #noBtn { background-color: #b2bec3; color: white; position: relative; z-index: 100; }
+
+        .celebration { display: none; }
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 30px 0; }
+        .polaroid { background: white; padding: 10px 10px 25px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transform: rotate(-1.5deg); }
+        .polaroid img { width: 100%; height: 200px; object-fit: cover; }
+        .last-line { font-family: 'Lora', serif; font-size: 1.25rem; color: var(--text-dark); font-style: italic; margin-top: 30px; }
+        .signature { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--deep-pink); margin-top: 15px; }
+
+        #musicControl {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .floating-item { position: fixed; pointer-events: none; z-index: 5; animation: floatUp 4s linear forwards; }
+        @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body onclick="initMusic()">
+
+    <div id="musicControl" onclick="toggleMusic(event)">🎵</div>
+
+    <audio id="audioDefault" loop pre-load="auto"><source src="default.mp3" type="audio/mpeg"></audio>
+    <audio id="audioNo" loop pre-load="auto"><source src="no.mp3" type="audio/mpeg"></audio>
+    <audio id="audioYes" loop pre-load="auto"><source src="yes.mp3" type="audio/mpeg"></audio>
+
+    <div id="container">
+        <div id="askSection">
+            <div style="font-size: 55px; margin-bottom: 10px;">✨</div>
+            <h1>Hey Rishika...</h1>
+            <div class="romantic-text">
+                I was going to play it cool, but then you existed.<br>
+                You're the "Yes" to all my questions and the heart in all my homes.
+                <div class="reality-text">So, bringing to reality—</div>
+                <div class="valentine-ask">Will you be my Valentine forever?</div>
+            </div>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showCelebration()">Yes, you can do this - <br>Best Decision Ever 😊 🥂</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="celebrationSection" class="celebration">
+            <div style="font-size: 50px;">🎊</div>
+            <h1 style="font-size: 2.5rem;">Mrs. Jain in the house!</h1>
+            <div class="romantic-text">
+                Congratulations on upgrading yourself from Miss to Mrs. Jain!<br><br>
+                You’ve officially signed up for a lifetime of late-night movies, snacks, spontaneous travel, and my craziness. We are made for each other and here to rock our 90's together! 🎸🤘
+            </div>
+            
+            <div class="gallery">
+                <div class="polaroid"><img src="https://i.ibb.co/fG89Ztzn/IMG-3856.jpg"></div>
+                <div class="polaroid"><img src="https://i.ibb.co/3yMMN8Bk/IMG-5093.jpg"></div>
+                <div class="polaroid"><img src="https://i.ibb.co/k6ht4NJc/IMG-9244.jpg"></div>
+                <div class="polaroid"><img src="https://i.ibb.co/1YDC5NdM/Rec.jpg"></div>
+            </div>
+
+            <div class="last-line">
+                Thank you for bearing with me, trust me it is going to be super crazy. <br>
+                I love you! Here's to us.
+            </div>
+            <div class="signature">With Love - Jayesh 🤵</div>
+        </div>
+    </div>
+
+    <script>
+        const remarks = ["Are you sure? 🤔", "No way! ❌", "Try again! 💭", "Wrong button! 😋", "Catch me! 💨"];
+        const yesPhrases = [
+            "I AM HERE! 👈\nClick me instead!",
+            "Best choice ever! 🥂\nJust click!",
+            "I'm waiting! ❤️\nOver here!",
+            "Don't ignore me! ✨\nClick Yes!",
+            "You know you want to! 😊\nRight here!"
+        ];
+
+        let musicStarted = false;
+        let noMusicTriggered = false;
+        let phraseIdx = 0;
+        let currentAudio = null;
+
+        // Force browser to allow audio on first click anywhere
+        function initMusic() {
+            if (!musicStarted) {
+                currentAudio = document.getElementById('audioDefault');
+                currentAudio.play().catch(error => console.log("Playback failed:", error));
+                musicStarted = true;
+            }
+        }
+
+        function toggleMusic(e) {
+            e.stopPropagation(); // Prevents initMusic from triggering again
+            if (currentAudio) {
+                if (currentAudio.paused) currentAudio.play();
+                else currentAudio.pause();
+            }
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            // Switch to Monica O My Darling (no.mp3)
+            if (!noMusicTriggered) {
+                document.getElementById('audioDefault').pause();
+                currentAudio = document.getElementById('audioNo');
+                currentAudio.play();
+                noMusicTriggered = true;
+                
+                // Animation Cycle for Yes Button
+                setInterval(() => {
+                    phraseIdx = (phraseIdx + 1) % yesPhrases.length;
+                    yesBtn.innerText = yesPhrases[phraseIdx];
+                    
+                    if (phraseIdx % 2 === 0) {
+                        yesBtn.classList.add('shaking');
+                        yesBtn.classList.remove('zooming');
+                    } else {
+                        yesBtn.classList.add('zooming');
+                        yesBtn.classList.remove('shaking');
+                    }
+                }, 3000);
+            }
+
+            const padding = 60;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(padding, Math.random() * maxX) + 'px';
+            noBtn.style.top = Math.max(padding, Math.random() * maxY) + 'px';
+            noBtn.innerText = remarks[Math.floor(Math.random() * remarks.length)];
+        }
+
+        function showCelebration() {
+            // Stop current and play "The Baby Shakes" (yes.mp3)
+            if (currentAudio) currentAudio.pause();
+            currentAudio = document.getElementById('audioYes');
+            currentAudio.play();
+
+            document.getElementById('askSection').style.display = 'none';
+            document.getElementById('celebrationSection').style.display = 'block';
+            document.body.style.backgroundColor = '#fae1dd';
+            document.body.style.overflow = 'auto';
+            setInterval(createDecoration, 120);
+        }
+
+        function createDecoration() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            const icons = ['❤️', '✨', '🥂', '🍾', '⭐', '🌙', '💕', '🌸'];
+            item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.top = '100vh';
+            item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
